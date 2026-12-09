@@ -70,3 +70,19 @@ into `notebooks/`.
 
 **Verification.** Codex reproduced the old failure in a temporary standalone folder. It checked the corrected
 standalone layout and the integrated version from both the project root and `notebooks/`.
+
+
+### M3 – Methodological risks checked
+
+The available M3 versions and development history did not show any of the three issues below as past errors.
+
+- **Accuracy on imbalanced data.** A model can score well on accuracy while missing failures. M3 ranks
+  models by Average Precision and reports recall and precision to show how well they detect failures.
+  Accuracy is a secondary metric.
+- **Inconsistent validation folds.** Different folds can make model scores less comparable. M3 reuses
+  the same stratified `cv_folds` for its models. The exact historical M2 fold assignments are still
+  unverified, so its saved results are used as a reference.
+- **Threshold selection on the holdout.** Tuning on the holdout would bias the final assessment. M3
+  selects thresholds from out-of-fold predictions on the development set and keeps
+  `RUN_FINAL_TEST = False`. The development scores can still be optimistic because the same data
+  helped select the model and threshold.
