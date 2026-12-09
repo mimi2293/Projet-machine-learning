@@ -201,27 +201,46 @@ confirmed that the scaler saw only the training rows of each fold.
 
 ## M4 – Out-of-course model & explainability
 
-Prompt (iteration 1, bare): pasted the M1 data audit script with no instruction. → The AI reviewed the script and suggested improvements, but did not flag that the CSV path depended on the folder from which Python is launched.
+### P-M4-1 – Reproducibility of the data audit script
 
-Prompt (iteration 2, constrained): "Will this code run for every person we send the zip with the dataset to?" then "We have to submit the zip to our professor; the code must be reproducible." → The constraint (another machine, another working folder, a fresh environment) made the AI check paths, pinned dependencies, random seeds and the archive layout.
+**Student:** Myriam Khouja · **AI tool:** Claude (Anthropic) · **Date:** 2026-12-08
 
-Decision taken: project root resolved from data/ai4i2020.csv (src/data.find_project_root), pinned requirements.txt, seed 42 everywhere, final test in a fresh virtual environment.
+**Prompt (iteration 1, bare):** pasted the M1 data audit script with no instruction.
+→ The AI reviewed the script and suggested improvements, but did not flag that the CSV path depended on the folder
+from which Python is launched.
 
-P-M4-2 – Choice and implementation of the M4 model
+**Prompt (iteration 2, constrained):** "Will this code run for every person we send the zip with the dataset to?"
+then "We have to submit the zip to our professor; the code must be reproducible."
+→ The constraint (another machine, another working folder, a fresh environment) made the AI check paths, pinned
+dependencies, random seeds and the archive layout.
 
-Student: Myriam Khouja · AI tool: Claude (Anthropic) · Date: 2026-12-09
+**Decision taken:** project root resolved from `data/ai4i2020.csv` (`src/data.find_project_root`), pinned
+`requirements.txt`, seed 42 everywhere, final test in a fresh virtual environment.
 
-Context given: the project guidelines PDF and governance brief, and the M2/M3 notebooks in the group repository.
+### P-M4-2 – Portability fix of the M2 notebook (Colab dependencies)
 
-Prompt (bare): "Choose what seems simplest to implement and finish the project." → The AI proposed TabNet, an MLP or an EBM, chose an MLP (scikit-learn only, no new dependency) and drafted the M4 notebook.
+**Student:** Myriam Khouja · **AI tool:** Claude (Anthropic) · **Date:** 2026-12-09
 
-Constraints that framed the output (from the brief and the existing M2/M3 protocol):
+**Context:** while reviewing the group repository, the AI found that the M2 notebook could not run on the
+professor's machine: it installed packages with `!pip install`, downloaded the data from the Internet with
+`fetch_ucirepo` instead of using `data/ai4i2020.csv`, imported `google.colab` (crashes outside Colab), wrote
+outputs to paths relative to the launch folder, and overwrote the project's `requirements.txt`.
 
-same six raw inputs; failure-mode flags kept outside X (leakage);
-same 80/20 stratified split and 5-fold CV with seed 42, with asserts on class counts;
-scaling and resampling inside the pipeline, fitted on training folds only;
-Average Precision as primary metric, threshold chosen on out-of-fold scores only;
-no use of the holdout set (RUN_HOLDOUT = False).
+**Prompt (translated from French, bare):** "Fix Yves' thing."
+
+**Constraints applied to the fix** (from our earlier requirement that the zip must be reproducible):
+- change only portability code (data loading, paths, Colab-only cells); never touch the modelling code;
+- read the local CSV through the shared loader `src/data.load_ai4i`, which checks 10,000 rows and 339 failures;
+- the fixed notebook must give exactly the same outputs as Yves' original run.
+
+**Result:** 5 changes (no `!pip install`; local CSV instead of `ucimlrepo`; outputs in `results/m2/` and
+`models/m2/`; package versions printed instead of overwriting `requirements.txt`; Colab download cell removed),
+plus a `.gitignore` for generated folders.
+
+**Verification by me:** re-ran the notebook from a fresh clone in a new virtual environment (Windows,
+Python 3.13.17, pinned `requirements.txt`): no error, and the Decision Tree CV AP is 0.5063 ± 0.0421, identical to
+Yves' original output. The `KeyError` messages printed after execution come from `joblib`'s temporary-file cleanup
+on Windows (`n_jobs=-1`) and do not affect results. Yves was informed of the change.
 **What I verified myself:**
 - Re-ran all four modules (M1 script, M2, M3, M4 notebooks) from a fresh clone of the repository, in a new
   virtual environment on Windows with Python 3.13.17 and the pinned `requirements.txt`. Every key number was
@@ -244,5 +263,15 @@ no use of the holdout set (RUN_HOLDOUT = False).
   a reconstructed refinement of the documented interaction; the owner should confirm it against the original chat or
   replace it with an actual distinct submitted prompt.
 - **M3:** Codex (OpenAI) assisted with the initial model experiments.
-- **M4:** Claude (Anthropic) drafted the M4 notebook, the shared `src/` modules and the reproducibility fixes, and
-  helped with oral preparation. Flaws caught are recorded in `AI_AUDIT.md` (A-M4-1 to A-M4-3).
+- **M4:** Claude (Anthropic) generated the M4 notebook (`notebooks/M4_MLP_Explainability_Myriam.ipynb`: MLP,
+  grid search, threshold, permutation importance, PDP/ICE, error analysis, local explanations), the shared `src/`
+  modules, `requirements.txt` and `README.md`, the portability fixes to the M1 script and the M2 notebook, the first
+  drafts of the M4 governance entries. Flaws caught are recorded in `AI_AUDIT.md`
+  (A-M4-1 to A-M4-3). What I verified myself:
+    - Re-ran all four modules (M1 script, M2, M3, M4 notebooks) from a fresh clone of the repository, in a new
+      virtual environment on Windows with Python 3.13.17 and the pinned `requirements.txt`. Every key number was
+      identical to the committed outputs (M2 tree CV AP 0.5063, M3 pooled OOF AP 0.9147, M4 threshold 0.2749).
+    - Walked through the M4 notebook section by section: the leakage `assert` on `X` (Section 2), the split and
+      fold checks (Section 3), the pipeline and out-of-fold function (Section 4), and every output table and plot.
+    - Checked that model comparison and threshold selection use Average Precision, recall, precision and F2 on
+      out-of-fold predictions, not accuracy, and that the test set is never used (`RUN_HOLDOUT = False`).
