@@ -38,8 +38,6 @@ notebook.
 **What I verified myself:** <!-- MYRIAM: write what you checked line by line and what you changed -->
 
 
-
-
 # PROMPT_LOG — M2: Baseline & AutoML v0.1
 
 **Project:** Predictive Maintenance on AI4I 2020  
