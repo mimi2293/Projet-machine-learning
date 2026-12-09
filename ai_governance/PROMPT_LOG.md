@@ -10,12 +10,12 @@ boundaries, assumptions, fallback). Verified error corrections are recorded sepa
 
 | ID | Module | Student | AI tool | Date | Topic | Prompt type |
 |---|---|---|---|---|---|---|
-| P-M1-1 | M1 | [name to confirm] | [tool to confirm] | 2026-12-08 | Step 2 dataset description | Bare, then constrained by the governance brief |
-| P-M1-2 | M1 | [name to confirm] | [tool to confirm] | 2026-12-08 | Reproducible audit code | Specific output, then iterated constraints |
-| P-M1-3 | M1 | [name to confirm] | [tool to confirm] | 2026-12-08 | Understanding the code before the defense | Explanation request |
+| P-M1-1 | M1 | [elie] | [claude] | 2026-12-08 | Step 2 dataset description | Bare, then constrained by the governance brief |
+| P-M1-2 | M1 | [elie] | [claude] | 2026-12-08 | Reproducible audit code | Specific output, then iterated constraints |
+| P-M1-3 | M1 | [elie] | [claude] | 2026-12-08 | Understanding the code before the defense | Explanation request |
 | P-M2-1 | M2 | Yves Arthur Dougueli | ChatGPT | 2026-12-08 | Leakage-safe baseline implementation | Constrained (10 explicit constraints) |
 | P-M2-2 | M2 | Yves Arthur Dougueli | ChatGPT | 2026-12-08 | Training-only AutoML and final evaluation | Retrospective summary (to confirm) |
-| P-M3-1 | M3 | Thomas Rasolofondraibe | Codex (OpenAI) | [date to confirm] | Fair comparison of the initial M3 models | Constrained |
+| P-M3-1 | M3 | Thomas Rasolofondraibe | Codex (OpenAI) | [08-12-2026] | Fair comparison of the initial M3 models | Constrained |
 | P-M4-1 | M4 | Myriam Khouja | Claude (Anthropic) | 2026-12-08 | Reproducibility of the data audit script | Bare, then constrained |
 | P-M4-2 | M4 | Myriam Khouja | Claude (Anthropic) | 2026-12-09 | Choice and implementation of the M4 model | Bare, framed by the brief and M2/M3 protocol |
 
