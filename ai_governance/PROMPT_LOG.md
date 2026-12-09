@@ -95,12 +95,11 @@ Cells [26]–[29] implement grid search, out-of-fold threshold selection, rankin
 - Bootstrap uncertainty is conditional on the fixed model and class counts and assumes independent observations. It does not quantify all training or deployment uncertainty.
 - The notebook uses a manual shared-split confirmation flag; it is not evidence that another student's split is identical.
 
-<<<<<<< HEAD
 ---
 
 ## P-M3-1 – Thomas Rasolofondraibe – Fair comparison of the initial M3 models
 
-**Tool.** Codex (OpenAI)
+**Tool.** Chatgpt OpenAI
 
 **Prompt (paraphrased).** Implement the initial Random Forest and Gradient Boosting experiments and compare
 them with the M2 baselines.
@@ -117,10 +116,6 @@ used balanced class weights.
 
 **Verification.** Codex ran the initial experiments in two clean kernels. The fold scores matched, and a
 check confirmed that the scaler saw only the training rows of each fold.
-=======
-## AI disclosure and submission notes
-ChatGPT assisted with code scaffolding, debugging, metric interpretation, documentation, reproducibility packaging and oral preparation. The module owner remains responsible for understanding and validating all code and claims. This log is based on the retained M2 documentation and supplied notebook, not a fresh execution. The second entry is a reconstructed refinement of the documented interaction; the owner should confirm it against the original chat or replace it with an actual distinct submitted prompt before counting it toward the required 4–6 group interactions. Merge with the other students' entries in `ai_governance/PROMPT_LOG.md`. Keep substantive verified error corrections in `AI_AUDIT.md` separately.
->>>>>>> c9531f09cb09eab96d97010dc3ce916f2642e499
 **Yves**
 >>>>>>> ## Interaction 01 — Leakage-safe baseline implementation
 
