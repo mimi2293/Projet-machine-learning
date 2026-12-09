@@ -14,7 +14,7 @@ src/                       shared code used by the notebooks
   features.py              physical features (row-wise, no fitting)
   evaluation.py            metrics and threshold rule shared by M2-M4
 notebooks/                 one notebook per module (see ai_governance/CONTRIBUTIONS.md)
-results/                   created when the notebooks run (tables, figures, fitted models)
+results/, models/          created when the notebooks run (tables, figures, fitted models); not versioned
 report/Report_Group_XX.pdf final report
 ai_governance/             CONTRIBUTIONS.md, PROMPT_LOG.md, AI_AUDIT.md
 ```
