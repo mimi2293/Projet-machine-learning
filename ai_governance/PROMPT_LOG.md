@@ -39,7 +39,7 @@ notebook.
 
 
 
-## P-M3 – Thomas – <!-- to complete -->
+
 # PROMPT_LOG — M2: Baseline & AutoML v0.1
 
 **Project:** Predictive Maintenance on AI4I 2020  
