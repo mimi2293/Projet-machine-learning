@@ -2,7 +2,9 @@
 Step 2 - Dataset identification and collection: audit of AI4I 2020.
 
 Reproduces every figure quoted in the Step 2 section of the report.
-Usage:  python step2_dataset_audit.py [path/to/ai4i2020.csv]
+Usage:  python notebooks/M1_Data_Audit_Elie.py [path/to/ai4i2020.csv]
+        (works from any folder: without argument, data/ai4i2020.csv is found
+         by walking up from this script's folder)
 Only pandas is required. The script is deterministic (no random component).
 """
 import sys
@@ -10,7 +12,18 @@ from pathlib import Path
 
 import pandas as pd
 
-CSV_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/ai4i2020.csv")
+
+def default_csv_path() -> Path:
+    """data/ai4i2020.csv located from this script's folder, not from the current folder."""
+    script_dir = Path(__file__).resolve().parent
+    for folder in [script_dir, *script_dir.parents]:
+        candidate = folder / "data" / "ai4i2020.csv"
+        if candidate.exists():
+            return candidate
+    raise FileNotFoundError("data/ai4i2020.csv not found above " + str(script_dir))
+
+
+CSV_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else default_csv_path()
 
 TARGET = "Machine failure"
 MODES = ["TWF", "HDF", "PWF", "OSF", "RNF"]       # failure modes (leakage!)
