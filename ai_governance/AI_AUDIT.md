@@ -1,0 +1,58 @@
+# AI_AUDIT – Catch & Correct report
+
+At least 4 concrete flaws caught in AI outputs, at least one per student, each with root cause and verified fix.
+
+---
+
+## A-M4-1 – Myriam Khouja – Working-directory-dependent data path
+
+**Flaw.** The data audit script loaded `Path("ai4i2020.csv")`. The AI's first review only suggested raising an error if
+the file was missing; it did not flag that a relative path depends on the folder Python is launched from, not on where
+the script is.
+
+**Root cause.** The review assumed the script is always launched from the folder containing the CSV.
+
+**Impact.** The script fails on the professor's machine as soon as it is launched from another folder, or when the zip
+creates a sub-folder (Reproducibility criterion).
+
+**Fix.** `src/data.find_project_root()` walks up from the current folder until it finds `data/ai4i2020.csv`.
+
+**Verification.** M4 notebook executed both from the project root and from `notebooks/` in a fresh copy of the project.
+
+---
+
+## A-M4-2 – Myriam Khouja – Local explanation computed with a model that had seen the row
+
+**Flaw.** In the first M4 draft, the "missed tool-wear failure" (UID 1764) was explained with the final model, fitted on
+the whole development set. That model gave P(failure) = 0.825, above the threshold 0.275, although the same row had been
+missed out-of-fold.
+
+**Root cause.** The final model was trained on that row, so it explained a memorised answer instead of the prediction
+being analysed (a form of evaluation leakage).
+
+**Fix.** Each case is now explained with the fold model that produced its out-of-fold score
+(`model_that_never_saw`), and an `assert` checks that this model reproduces the out-of-fold probability.
+
+**Verification.** The assert passes; the missed case now has a probability below the threshold.
+
+---
+
+## A-M4-3 – Myriam Khouja – Conclusions written before the results
+
+**Flaw.** The AI drafted the M4 conclusions before running the notebook. One claim ("the train/validation gap is large
+for the bigger networks") did not match the output: the gap is 0.17–0.24 for every configuration. The draft also
+omitted that the MLP does not reach the recall ≥ 0.85 / precision ≥ 0.50 target.
+
+**Root cause.** Generic expectations about neural networks presented as findings.
+
+**Fix.** Conclusions rewritten from the printed tables (AP, recall, precision, F2, gap, recall per mode).
+
+**Verification.** Every number in Section 9 was checked against the notebook outputs.
+
+---
+
+## A-M1 – Elie – <!-- to complete -->
+
+## A-M2 – Yves – <!-- to complete -->
+
+## A-M3 – Thomas – <!-- to complete -->
