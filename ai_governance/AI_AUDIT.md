@@ -55,4 +55,18 @@ omitted that the MLP does not reach the recall ≥ 0.85 / precision ≥ 0.50 tar
 
 ## A-M2 – Yves – <!-- to complete -->
 
-## A-M3 – Thomas – <!-- to complete -->
+## A-M3-1 – Thomas Rasolofondraibe – Root detection tied to the notebook name
+
+**Flaw.** The AI-written root finder looked for the original M3 filename. Reusing it unchanged for the renamed
+standalone notebook made it fail, even with the CSV in the right folder.
+
+**Root cause.** The root finder used the notebook filename as a project marker. That filename changed when M3
+was packaged as a standalone notebook.
+
+**Impact.** The notebook could stop before loading the data, so the results could not be reproduced in that layout.
+
+**Fix.** Update `NOTEBOOK_NAME` for the standalone copy and use the original name again when integrating it
+into `notebooks/`.
+
+**Verification.** Codex reproduced the old failure in a temporary standalone folder. It checked the corrected
+standalone layout and the integrated version from both the project root and `notebooks/`.

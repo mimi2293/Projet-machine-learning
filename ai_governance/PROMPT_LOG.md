@@ -48,4 +48,22 @@ notebook.
 
 ## P-M2 – Yves – <!-- to complete -->
 
-## P-M3 – Thomas – <!-- to complete -->
+## P-M3-1 – Thomas Rasolofondraibe – Fair comparison of the initial M3 models
+
+**Tool.** Codex (OpenAI)
+
+**Prompt (paraphrased).** Implement the initial Random Forest and Gradient Boosting experiments and compare
+them with the M2 baselines.
+
+**Constraints added in the same request.**
+- Use the six raw features, the existing development set and the same five validation folds for both models.
+- Fit preprocessing inside each training fold. Leave the holdout out of the comparison.
+- Use a 0.5 cutoff for class metrics and positive-class scores for Average Precision. Keep the initial models
+  unweighted and untuned.
+
+**Decision taken.** Use a fresh pipeline for each fold and report the saved M2 scores with their training
+settings. This makes the comparison easier to interpret because the M2 Logistic Regression and Decision Tree
+used balanced class weights.
+
+**Verification.** Codex ran the initial experiments in two clean kernels. The fold scores matched, and a
+check confirmed that the scaler saw only the training rows of each fold.
