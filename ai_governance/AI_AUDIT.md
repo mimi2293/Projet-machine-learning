@@ -51,7 +51,30 @@ omitted that the MLP does not reach the recall ≥ 0.85 / precision ≥ 0.50 tar
 
 ---
 
-## A-M1 – Elie – <!-- to complete -->
+## A-M1 – Elie – 
+Wrong count of rows with a failure-mode flag
+
+In its first Step 2 draft, the AI stated that "357 rows have at least one failure-mode flag"
+(TWF, HDF, PWF, OSF, RNF). The correct figure is 348. The same draft also described the label
+inconsistency only as "18 RNF rows with Machine failure = 0" and missed 9 failures that have no
+mode flag at all.
+
+**Root cause.** The AI derived 357 as 10,000 minus the 9,643 rows whose six binary columns sum to 0.
+That sum included `Machine failure` itself, so it counted rows with a mode flag or a failure,
+not rows with a mode flag. The number was written in the report text before being computed on
+the real CSV.
+
+**Impact.** A wrong figure in the dataset description, and an incomplete picture of the label
+inconsistencies (an incorrect claim in the report, graded as an unverified AI output).
+
+**Fix.** Every figure is now produced by the audit code with explicit boolean masks:
+`any_mode = df[MODES].sum(axis=1) > 0` and `fail = df["Machine failure"] == 1`.
+Corrected values: 348 rows with a mode flag, 339 failures, 18 rows with a flag but no failure
+(all RNF), 9 failures without any mode flag.
+
+**Verification.** The audit script was re-run on `ai4i2020.csv`; the printed counts
+(348 / 339 / 18 / 9) replaced the draft values in the report.
+
 
 ## A-M2 – Yves – <!-- to complete -->
 
